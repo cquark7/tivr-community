@@ -38,29 +38,29 @@ ORDER BY revenue_usd DESC, c.country;
 
 Test DDL changes, backfill queries, and index plans against real PostgreSQL in WebAssembly before touching staging or production:
 
-1. Open [PostgreSQL Workbench](https://tivr.dev/postgres-workbench) and load the bundled **Storefront** database (or import your own local SQL dump or CSV/TSV file up to 1 MiB).
+1. Open [PostgreSQL Workbench](https://tivr.dev/postgres-workbench) and load the bundled **Storefront** database (or import your own plain `pg_dump` SQL file up to 32 MiB or CSV/TSV file up to 64 MiB).
 2. Switch to **Migration Rehearsal** and try the guided **Try a migration** example (or paste your own DDL + backfill script).
 3. Add named read-only boolean or before/after backfill assertions (for example, verifying zero `NULL` values remain in a newly backfilled column).
-4. Click **Run all**: Workbench forks your committed baseline into a disposable worker, applies your migration in one transaction, computes the schema diff, and evaluates **Migration applied** and **Assertions passed** independently.
+4. Click **Run all**: Workbench forks your committed baseline into a disposable worker, applies your migration in one transaction, computes the schema diff, and evaluates **Migration applied** and **Assertions passed** independently. Save a portable `.tivr-pg.case.json` file to share and replay the rehearsal later.
 5. Switch to **Query Plan** (or click **Explain** from the SQL editor) to run `EXPLAIN (FORMAT JSON)` on baseline or `EXPLAIN (ANALYZE, FORMAT JSON)` on a disposable copy—or paste an `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` payload from another PostgreSQL instance—to inspect row-estimate mismatches, buffers, filters, and sort/hash spills.
 
 ---
 
-## 3. Generate realistic test data from your PostgreSQL DDL (or stream 10M Parquet rows)
+## 3. Generate realistic test data from your PostgreSQL DDL (or stream 25M Parquet rows)
 
 **Tools:** [Synthetic Data Generator](https://tivr.dev/synthetic-data-generator) → [PostgreSQL Workbench](https://tivr.dev/postgres-workbench) / [Data Workbench & SQL](https://tivr.dev/data-workbench)
 
 Need deterministic test fixtures that actually trigger skew, late-arrival logic, or dirty-CSV parsers—without copying production PII?
 
 1. Open [Synthetic Data Generator](https://tivr.dev/synthetic-data-generator) and choose a starting point:
-   - Paste or upload a `pg_dump --schema-only --no-owner --no-privileges` file (or click **Try fleet schema**),
+   - Paste or upload a `pg_dump --schema-only --no-owner --no-privileges` file up to 8 MiB (or click **Try fleet schema**),
    - Infer columns from a sample CSV/TSV, or
    - Load **SaaS Late Events** (11 tenants with heavy skew on tenant 1 and exactly 20 events delayed past 24 hours) or **Parcel Deliveries** (Zipf/log-normal distributions, JSONB, multi-locale values).
 2. Adjust distributions, date windows, and proportional dataset scale under **Seed & scale**, then open the **Profile** tab to verify quantiles, top values, and child-table row counts.
 3. Optional: enable **Dirty-data mode** to inject deterministic Unicode normalization, multiline CSV quoting, `\N`/empty `NULL`s, duplicates, and DST boundary edge cases for CSV/NDJSON testing.
 4. Save a versioned `.tivr-synth.json` recipe so teammates can reproduce the exact same rows later, then either:
-   - Click **Open in PostgreSQL Workbench** to verify constraints and query the fixture live in [PostgreSQL Workbench](https://tivr.dev/postgres-workbench), or
-   - Export up to **10 million typed Snappy Parquet rows** directly to disk and query them in [Data Workbench & SQL](https://tivr.dev/data-workbench).
+   - Click **Open in PostgreSQL Workbench** to verify constraints and query the fixture live in [PostgreSQL Workbench](https://tivr.dev/postgres-workbench) (up to 32 MiB), or
+   - Export up to **25 million typed Snappy Parquet rows** directly to disk and query them in [Data Workbench & SQL](https://tivr.dev/data-workbench).
 
 ---
 

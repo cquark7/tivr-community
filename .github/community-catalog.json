@@ -16,12 +16,12 @@
     "apps/parquet-viewer-sql/README.md": "3ccc4be94a8eb53f445797e9d5cfa7c43d72efb8498dc3196ea10048ed7e8875",
     "apps/password-generator/README.md": "1b9736712bfaa5578ca6c8947c713f975e205a5def79e75e05d14614f1b4e24f",
     "apps/pdf-unlocker/README.md": "9635514f31958cdbba43f984180c8256a419b165ae24cd9f47d4fa1c24d66660",
-    "apps/postgres-workbench/README.md": "1be381c0298c84b04872ee6b034325ab44699db512bd24d61e3e4337138d3f07",
-    "apps/synthetic-data-generator/README.md": "3434d6dc6c7f59ea06c9be7df12199768362b291841e56c89551ccb9d490ee65",
+    "apps/postgres-workbench/README.md": "0e6cb1a6a663dd80f067b40c9bf7c7272a55e086497430bab4feef87526b360e",
+    "apps/synthetic-data-generator/README.md": "24a94c8b2aabe9c6ac7c99e97319863787975344e17f8376b36fcf35c6777e53",
     "CODE_OF_CONDUCT.md": "12ac9ffeb4c4d0cfa6467ee443460ee548de20fab4599287706d29ba616c7b74",
     "CONTRIBUTING.md": "570ec85a32d9edc45ace994bd46ca90f74e3b4f59dc126791c496ab85ee38af1",
-    "docs/architecture.md": "44d6c5f31b916c6a3b5014bb776e4453ca2f98f266b4bb4ac32dec8e8f710902",
-    "docs/workflows.md": "2c6ba7dae2c52190043ad94fabba8259146c6d411632d191aba9d0e537a57347",
-    "README.md": "3b2b37dd7a9f6f3e7c89b38c853c583229b1a1e898d10bea082c9bf48a65ab6d"
+    "docs/architecture.md": "94ed36116bd7514b46af1662d85402158fe4f6876691ddd30f19b3250fcc431c",
+    "docs/workflows.md": "599e3b0a5633961986e9dd5c437a34ad9c6fe2c9926d5c092eb28c4ab495687e",
+    "README.md": "dbca942849a6fedfc0073897a1d33f7580f73dcd810252bd3c5b06142c784e86"
   }
 }

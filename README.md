@@ -37,7 +37,7 @@ _Inspect and query local files up to 2 GB_
 | **[Data Workbench & SQL](https://tivr.dev/data-workbench)**               | Open, join, and export local CSV, JSON, and Parquet files up to 2 GB with SQL   | DuckDB-WASM · up to 2 GB                     | [Guide](apps/data-workbench/README.md)           |
 | **[JSON Formatter](https://tivr.dev/json-formatter)**                     | Format JSON, fix syntax errors, and explore nested data                         | Lossless · 64-bit IDs, JSONC & 600k nodes    | [Guide](apps/json-formatter/README.md)           |
 | **[PostgreSQL Workbench](https://tivr.dev/postgres-workbench)**           | Run SQL, explore tables, and repair file imports in a local PostgreSQL database | Real PostgreSQL WASM · Migrations & EXPLAIN  | [Guide](apps/postgres-workbench/README.md)       |
-| **[Synthetic Data Generator](https://tivr.dev/synthetic-data-generator)** | Design reproducible test datasets and export CSV, NDJSON, Parquet, or SQL       | Up to 10M rows · Parquet, SQL & Postgres DDL | [Guide](apps/synthetic-data-generator/README.md) |
+| **[Synthetic Data Generator](https://tivr.dev/synthetic-data-generator)** | Design reproducible test datasets and export CSV, NDJSON, Parquet, or SQL       | Up to 25M rows · Parquet, SQL & Postgres DDL | [Guide](apps/synthetic-data-generator/README.md) |
 
 ### Security
 

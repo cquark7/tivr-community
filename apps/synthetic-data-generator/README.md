@@ -4,26 +4,26 @@ Design custom schemas, map PostgreSQL schemas to recipes, infer columns from CSV
 
 **[Open Synthetic Data Generator on tivr.dev →](https://tivr.dev/synthetic-data-generator)** · [All tools](../../README.md#find-your-next-tool) · [Workflows](../../docs/workflows.md) · [Architecture](../../docs/architecture.md)
 
-| Spec         | Details                                                                        |
-| ------------ | ------------------------------------------------------------------------------ |
-| **Category** | Data                                                                           |
-| **Runtime**  | Web Worker + on-demand PGlite verification                                     |
-| **Limits**   | Up to 8 tables · 64 columns/table · 10M Parquet rows · 10k CSV/NDJSON/SQL rows |
-| **Storage**  | Session-only; reproducible via versioned \`.tivr-synth.json\` recipes          |
+| Spec         | Details                                                                                       |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| **Category** | Data                                                                                          |
+| **Runtime**  | Web Worker + on-demand PGlite verification                                                    |
+| **Limits**   | Up to 32 tables · 256 columns/table · 25M Parquet rows · 100k CSV/NDJSON/SQL rows · 8 MiB DDL |
+| **Storage**  | Session-only; reproducible via versioned \`.tivr-synth.json\` recipes                         |
 
 ## What you can do
 
 - Design tables beside a live preview or try SaaS Late Events to test tenant skew and exactly 20 late arrivals.
 - Set date windows, scale related tables, and use Profile to inspect quantiles, popular values, and child counts.
 - Save a versioned recipe to reproduce the same rows, or open a SQL fixture directly in PostgreSQL Workbench.
-- Export up to 10 million rows as typed Parquet, or download up to 10,000 rows as CSV, NDJSON, or PostgreSQL SQL, within file size limits.
+- Export up to 25 million rows as typed Parquet, or download up to 100,000 rows as CSV, NDJSON, or PostgreSQL SQL, within file size limits.
 
 ## Under the hood
 
-- Deterministic, parent-first relational generation with seeded streams tied to stable field IDs so renaming columns does not shift generated values.
-- Maps real `pg_dump --schema-only` PostgreSQL DDL (PKs, UKs, composite FKs, numeric `CHECK` constraints, enums, 1D arrays, JSONB, exact decimals, and stored expressions) into editable recipes.
+- Deterministic, parent-first relational generation with seeded streams tied to stable field IDs so renaming or reordering columns does not shift generated values.
+- Maps real `pg_dump --schema-only` PostgreSQL DDL (up to 8 MiB: PKs, UKs, composite/cyclic FKs, auto-satisfied numeric `CHECK` ranges, enums, 1D arrays, JSONB, exact decimals, and stored expressions) into editable recipes.
 - Supports realistic workload distributions—Zipf and log-normal curves, seeded tenant skew, parent-relative timestamps, exact late-event quotas, reference-date windows, and a toggleable **Dirty-data mode** for CSV/NDJSON edge cases.
-- Streams up to 10 million rows as typed Snappy Parquet via direct file save, verifies SQL fixtures inside a fresh in-memory PostgreSQL worker, and hands fixtures straight to PostgreSQL Workbench over a local one-time channel.
+- Streams up to 25 million rows as typed Snappy Parquet via direct file save (up to 4 GiB), verifies SQL fixtures (up to 32 MiB) inside a fresh in-memory PostgreSQL worker, and hands fixtures straight to PostgreSQL Workbench over a local one-time channel.
 
 ## Try it in 30 seconds
 

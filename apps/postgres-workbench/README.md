@@ -4,26 +4,27 @@ Run PostgreSQL in your browser with a sample database, local SQL or CSV imports,
 
 **[Open PostgreSQL Workbench on tivr.dev →](https://tivr.dev/postgres-workbench)** · [All tools](../../README.md#find-your-next-tool) · [Workflows](../../docs/workflows.md) · [Architecture](../../docs/architecture.md)
 
-| Spec         | Details                                                                  |
-| ------------ | ------------------------------------------------------------------------ |
-| **Category** | Data                                                                     |
-| **Runtime**  | PostgreSQL in WebAssembly (PGlite Web Worker)                            |
-| **Limits**   | 128 KiB SQL script · 1 MiB CSV/TSV or SQL import · 48 MiB data directory |
-| **Storage**  | Session-only in worker memory with one compressed recovery checkpoint    |
+| Spec         | Details                                                                                             |
+| ------------ | --------------------------------------------------------------------------------------------------- |
+| **Category** | Data                                                                                                |
+| **Runtime**  | PostgreSQL in WebAssembly (PGlite Web Worker)                                                       |
+| **Limits**   | 2 MiB SQL script · 32 MiB SQL restore · 64 MiB CSV/TSV · 128 MiB full CSV export · 256 MiB data dir |
+| **Storage**  | Session-only in worker memory with one compressed recovery checkpoint                               |
 
 ## What you can do
 
-- Explore Storefront or start empty with schema-aware SQL completion, resizable panes, formatted JSONB inspection, and paged results.
-- Review CSV or TSV column mappings and fix errors before retrying an import.
-- Rehearse migrations on a disposable fork with schema diffs, named boolean or backfill assertions, and independent verdicts.
+- Explore Storefront or start empty with named SQL tabs, searchable session history, schema-aware completion, formatted JSONB inspection, and full read-only CSV exports.
+- Restore plain pg_dump SQL files (COPY FROM STDIN or INSERT form) or review CSV/TSV mappings with safe rollback and live local capacity feedback.
+- Rehearse migrations on a disposable fork with schema diffs, named boolean or backfill assertions, independent verdicts, and portable .case replay files.
 - Inspect EXPLAIN or disposable ANALYZE query plans with buffers, estimation errors, filters, and pasted EXPLAIN JSON.
 
 ## Under the hood
 
-- Runs real PostgreSQL inside a dedicated Web Worker with schema-aware CodeMirror completion, resizable panes, formatted JSONB inspection, and forward-paged results.
-- Migration Rehearsal forks your committed baseline database into a disposable worker, runs migration SQL in a single transaction, diffs schemas, and evaluates named boolean and before/after backfill assertions with independent verdicts.
+- Runs real PostgreSQL inside a dedicated Web Worker with up to 8 named SQL tabs, searchable session history, schema-aware CodeMirror completion, resizable panes, formatted JSONB inspection, and live local capacity headroom.
+- Restores plain `pg_dump` SQL (`COPY FROM STDIN` or `INSERT` form, up to 32 MiB) in a staged database and exports either displayed rows or complete read-only query results up to 128 MiB via cursor-chunked CSV.
+- Migration Rehearsal forks your committed baseline database into a disposable worker, runs migration SQL in a single transaction, diffs schemas, evaluates named boolean and before/after backfill assertions with independent verdicts, offers confirmed **Apply to baseline**, and saves/replays portable `.tivr-pg.case.json` cases.
 - Query Plan inspector runs `EXPLAIN (FORMAT JSON)` on baseline or `EXPLAIN (ANALYZE, FORMAT JSON)` on a disposable copy—and accepts pasted local `EXPLAIN` JSON—highlighting buffers, row-estimate mismatches, filters, and sort/hash spills.
-- CSV/TSV imports use PostgreSQL `COPY` with an 8-row mapping preview and atomic rollback on foreign-key or type errors, and a one-time same-origin message port connects directly to Synthetic Data Generator.
+- CSV/TSV imports (up to 64 MiB) use PostgreSQL `COPY` with inferred types and atomic rollback on foreign-key or type errors, and a one-time same-origin message port connects directly to Synthetic Data Generator.
 
 ## Try it in 30 seconds
 
